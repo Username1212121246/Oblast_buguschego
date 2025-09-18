@@ -1,0 +1,585 @@
+(function () {
+  // fix header on scroll
+  const header = document.getElementById('header');
+
+  if (header) {
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 0) {
+        header.classList.add('fixed');
+      } else {
+        header.classList.remove('fixed');
+      }
+    });
+  }
+})();
+
+$(document).ready(function () {
+    $('input.tel').mask('+7 (X99) 999-99-99', {'translation': {'X': {pattern: /[^8]/}}});
+
+    const headerListItem = $('.header__list-item');
+    const headerListItemLink = $('.header__list-link-has-children');
+    const headerListItemHasChildren = $('.header__list-item-has-children');
+    const headerChildList = $('.header__list-child');
+    if ($(window).width() >= 1024) {
+
+        headerListItemLink.on('mouseenter', function () {
+            headerChildList.hide();
+            headerListItem.removeClass('active');
+            $(this).parent().addClass('active');
+            $(this).parent().find('.header__list-child').show();
+        });
+
+        headerListItemHasChildren.on('mouseleave', function (e) {
+            headerChildList.hide();
+            headerListItem.removeClass('active');
+        });
+    }
+    $('.link-copy').click(function (e) {
+        e.preventDefault();
+        navigator.clipboard.writeText($(this).attr('href'))
+    })
+    const resultsCardLink = $('.results__how-card');
+
+    resultsCardLink.click(function (e) {
+        e.preventDefault();
+        const href = $(this).attr("href");
+        $("html, body").stop();
+        $("html, body").animate({scrollTop: $(href).offset().top}, 1000);
+    });
+
+    const headerSearchBtn = $('.header__search-btn');
+    const headerSearchBtnClose = $('.header__search-btn-close');
+    const headerMenu = $('.header__menu');
+
+    headerSearchBtn.click(function (e) {
+        e.preventDefault();
+        const el = $(this);
+
+        headerMenu.fadeOut('fast', function () {
+            el.hide();
+            el.parent().addClass('active');
+        });
+
+        if ($(window).width() <= 820) {
+            $('body').addClass('compensate-for-scrollbar');
+        }
+    });
+
+    headerSearchBtnClose.click(function (e) {
+        const el = $(this);
+        el.parent().removeClass('active');
+        headerSearchBtn.show();
+
+        if ($(window).width() >= 1025) {
+            headerMenu.fadeIn('fast');
+        } else {
+            $('body').removeClass('compensate-for-scrollbar');
+        }
+    });
+
+
+    if ($(window).width() <= 576) {
+        const heightFrontSlideImg = $('.main-slider-bg-mobile').height() - 20;
+        // console.log(heightFrontSlideImg)
+        $('.swiper-pagination').css({"top": heightFrontSlideImg});
+    }
+    if ($(window).width() <= 1024) {
+        // position pagination for slider on front page
+        const heightFrontSlideImg = $('.main-slider-bg-mobile').height() - 20;
+        // console.log(heightFrontSlideImg)
+        $('.swiper-pagination').css({"top": heightFrontSlideImg});
+
+        // header menu
+        $('.header__mb-menu-btn').on('click', function () {
+            // $('body').addClass('compensate-for-scrollbar');
+            $('.header__menu').addClass('active');
+            $('body').append(`<div class="header-menu-close"></div>`)
+        });
+
+        $(document).on('click', '.header-menu-close', function () {
+            // $('body').removeClass('compensate-for-scrollbar');
+            $('.header__menu').removeClass('active');
+            $(this).remove();
+        });
+
+        // $('.header__list-item-has-children > .header__list-link').on('click', function (event) {
+        //   const parent = $(this).closest('.header__list-item-has-children');
+        //   if (!parent.hasClass('active')) {
+        //     $('.header__list-child').slideUp();
+        //     $('.header__list-item-has-children').removeClass('active');
+        //     parent.find('.header__list-child').slideDown();
+        //     parent.addClass('active');
+        //   } else {
+        //     parent.find('.header__list-child').slideUp();
+        //     parent.removeClass('active');
+        //   }
+        //
+        //   return false;
+        // });
+    }
+
+    // mobile
+    if ($(window).width() <= 576) {
+        // footer
+        const footerNavItem = $('.footer__list-has-children .footer__list-item-text');
+        footerNavItem.on('click', function (e) {
+            const parent = $(this).closest('.footer__list-has-children');
+            if (!parent.hasClass('active')) {
+                $('.footer__sub-list').slideUp();
+                $('.footer__list-has-children').removeClass('active');
+                parent.find('.footer__sub-list').slideDown();
+                parent.addClass('active');
+            } else {
+                parent.find('.footer__sub-list').slideUp();
+                parent.removeClass('active');
+            }
+        });
+    }
+    ;
+
+    // swiper
+    $('.swiper').not('.single-news__slider').each(function () {
+        const pagination = $(this).closest('.swiper').find('.swiper-pagination')[0];
+        const buttonPrev = $(this).closest('section').find('.slider-button-prev')[0];
+        const buttonNext = $(this).closest('section').find('.slider-button-next')[0];
+
+        let slidesCount = $(this).data('slide-count');
+        let slidesHeight = $(this).data('slide-height');
+
+        if (slidesCount === undefined) {
+            slidesCount = 'auto';
+        }
+        let autoLoop = false;
+        if ($(this).data('loop') !== undefined) {
+            autoLoop = true;
+        }
+
+        const args = {
+            slidesPerView: slidesCount,
+            loop: autoLoop
+        }
+        if (slidesHeight !== undefined) {
+            args.height = slidesHeight;
+            args.autoHeight = false;
+        }
+        if ($(this).data('auto') !== undefined) {
+            args.autoplay = {
+                delay: 6000
+            }
+        }
+
+        if ($(this).data('delion') !== undefined) {
+            args.autoHeight = true;
+            args.breakpoints = {
+                320: {
+                    slidesPerView: 1,
+                },
+                765: {
+                    slidesPerView: 1,
+                },
+                1024: {
+                    slidesPerView: 2,
+                }
+            }
+        }
+        if ($(this).data('delion-slider') !== undefined) {
+            args.autoHeight = true;
+
+            args.breakpoints = {
+                426: {
+                    slidesPerView: 1,
+                },
+                765: {
+                    slidesPerView: 1,
+                },
+                1024: {
+                    slidesPerView: 3,
+                }
+            }
+        }
+        if (pagination) {
+            args.pagination = {
+                el: pagination,
+                type: 'bullets',
+                clickable: true,
+            }
+        }
+
+        if (buttonPrev && buttonNext) {
+            args.navigation = {
+                prevEl: buttonPrev,
+                nextEl: buttonNext,
+            }
+        }
+
+        // console.log($(this)[0]);
+        // console.log(args);
+
+        // const swiperSlider = new Swiper($(this)[0], args);
+    });
+
+    const videoBtnPlay = $('.video-play');
+
+    videoBtnPlay.hover(function () {
+            $(this).parent().addClass('hover');
+        }, function () {
+            $(this).parent().removeClass('hover');
+        }
+    );
+
+    videoBtnPlay.click(function (e) {
+        e.preventDefault();
+        $(this).parent().addClass('active');
+        const video = $(this).siblings('video');
+        video.attr('controls', 'controls');
+        video[0].play();
+
+        video.on('seeking', function (e) {
+            $(this).parent().addClass('active');
+            $(this).attr('controls', '');
+        });
+
+        video.on('pause', function (e) {
+            $(this).parent().removeClass('active');
+            video.removeAttr('controls');
+        });
+
+    });
+
+
+    $('.pagination__loadmore').click(function (e) {
+        e.preventDefault();
+        $(this).addClass('active');
+        $.ajax({
+            type: 'method',
+            url: 'url',
+            data: 'data',
+            dataType: 'dataType',
+            success: function (response) {
+            }
+        });
+    });
+
+    // hashtag close
+    $('.hashtag').on('click', function () {
+        $(this).toggleClass('active');
+
+        if (!$(this).hasClass('active')) {
+            $(this).find('.hashtag__close').remove();
+        } else {
+            $(this).append('<span class="hashtag__close"></span>');
+
+        }
+    });
+
+
+    // select2
+
+    // default args for select2
+    const select2DefaultArgs = {
+        allowClear: true,
+        height: '20px',
+        width: '100%',
+        minimumResultsForSearch: Infinity,
+        language: {
+            noResults: function () {
+                return 'Не найдено';
+            },
+            removeAllItems: function () {
+                return 'Убрать все';
+            }
+        }
+    };
+
+    // all selects
+    const select2Selects = [{className: '.select2'}];
+
+    select2Selects.map(({className, placeholder} = select) => {
+        if ($(className).length > 0) {
+            placeholder = $(className).find('option').eq(0).text();
+            $(className).prepend('<option selected></option>').select2({
+                placeholder,
+                ...select2DefaultArgs
+            });
+        }
+    });
+
+    // tabs with accordeons
+    const tabAccordeons = $('.tab__accordeon:not(.c_empty)');
+    const middleTabNumber = Math.floor(tabAccordeons.length / 2);
+    $('.tab__accordeon').eq(middleTabNumber).after('<div class="tab__column-break"></div>');
+
+    $('.tab__btn:not(.c_empty)').on('click', function () {
+        const index = $(this).index();
+        $('.tab__btn').removeClass('active');
+        $(this).addClass('active');
+        $('.tab__content').removeClass('active').eq(index).addClass('active')
+    });
+
+    $('.tab__accordeon-btn:not(.c_empty)').on('click', function () {
+        $('.tab__accordeon-content').slideUp();
+        if ($(this).parent().hasClass('active')) {
+            $('.tab__accordeon').removeClass('active');
+        } else {
+            $('.tab__accordeon').removeClass('active');
+            $(this).parent().addClass('active');
+            $(this).parent().find('.tab__accordeon-content').slideDown();
+        }
+    });
+
+    if (tabAccordeons) {
+        const regions = {
+            'Москва': 'RU-MOW',
+            'Воронежская область': 'RU-VOR',
+            'Челябинская область': 'RU-CHE',
+            'Орловская область': 'RU-ORL',
+            'Омская область': 'RU-OMS',
+            'Липецкая область': 'RU-LIP',
+            'Курская область': 'RU-KRS',
+            'Рязанская область': 'RU-RYA',
+            'Брянская область': 'RU-BRY',
+            'Кировская область': 'RU-KIR',
+            'Архангельская область': 'RU-ARK',
+            'Мурманская область': 'RU-MUR',
+            'Санкт-Петербург': 'RU-SPE',
+            'Ярославская область': 'RU-YAR',
+            'Ульяновская область': 'RU-ULY',
+            'Новосибирская область': 'RU-NVS',
+            'Тюменская область': 'RU-TYU',
+            'Свердловская область': 'RU-SVE',
+            'Новгородская область': 'RU-NGR',
+            'Курганская область': 'RU-KGN',
+            'Калининградская область': 'RU-KGD',
+            'Ивановская область': 'RU-IVA',
+            'Астраханская область': 'RU-AST',
+            'Хабаровский край': 'RU-KHA',
+            'Чеченская Республика': 'RU-CE',
+            'Удмуртская Республика': 'RU-UD',
+            'Республика Северная Осетия - Алания': 'RU-SE',
+            'Республика Мордовия': 'RU-MO',
+            'Республика Карелия': 'RU-KR',
+            'Республика Калмыкия': 'RU-KL',
+            'Республика Ингушетия': 'RU-IN',
+            'Республика Алтай': 'RU-AL',
+            'Республика Башкортостан': 'RU-BA',
+            'Республика Адыгея': 'RU-AD',
+            'Республика Крым': 'RU-CR',
+            'Севастополь': 'RU-SEV',
+            'Республика Коми': 'RU-KO',
+            'Пензенская область': 'RU-PNZ',
+            'Тамбовская область': 'RU-TAM',
+            'Ленинградская область': 'RU-LEN',
+            'Вологодская область': 'RU-VLG',
+            'Костромская область': 'RU-KOS',
+            'Псковская область': 'RU-PSK',
+            'Ямало-Ненецкий автономный округ': 'RU-YAN',
+            'Чукотский автономный округ': 'RU-CHU',
+            'Еврейская автономная область': 'RU-YEV',
+            'Республика Тыва': 'RU-TY',
+            'Сахалинская область': 'RU-SAK',
+            'Амурская область': 'RU-AMU',
+            'Республика Бурятия': 'RU-BU',
+            'Республика Хакасия': 'RU-KK',
+            'Кемеровская область': 'RU-KEM',
+            'Алтайский край': 'RU-ALT',
+            'Республика Дагестан': 'RU-DA',
+            'Кабардино-Балкарская Республика': 'RU-KB',
+            'Карачаево-Черкесская Республика': 'RU-KC',
+            'Краснодарский край': 'RU-KDA',
+            'Ростовская область': 'RU-ROS',
+            'Самарская область': 'RU-SAM',
+            'Республика Татарстан': 'RU-TA',
+            'Республика Марий Эл': 'RU-ME',
+            'Чувашская Республика': 'RU-CU',
+            'Нижегородская область': 'RU-NIZ',
+            'Владимирская область': 'RU-VLA',
+            'Московская область': 'RU-MOS',
+            'Калужская область': 'RU-KLU',
+            'Белгородская область': 'RU-BEL',
+            'Забайкальский край': 'RU-ZAB',
+            'Приморский край': 'RU-PRI',
+            'Камчатский край': 'RU-KAM',
+            'Магаданская область': 'RU-MAG',
+            'Республика Саха (Якутия)': 'RU-SA',
+            'Красноярский край': 'RU-KYA',
+            'Оренбургская область': 'RU-ORE',
+            'Саратовская область': 'RU-SAR',
+            'Волгоградская область': 'RU-VGG',
+            'Ставропольский край': 'RU-STA',
+            'Смоленская область': 'RU-SMO',
+            'Тверская область': 'RU-TVE',
+            'Пермский край': 'RU-PER',
+            'ХМАО - Югра': 'RU-KHM',
+            'Томская область': 'RU-TOM',
+            'Иркутская область': 'RU-IRK',
+            'Ненецкий автономный округ': 'RU-NEN',
+            'Тульская область': 'RU-TUL',
+            'Донецкая Народная Республика': 'RU-DON',
+            'Луганская Народная Республика': 'RU-LUG',
+            'Запорожская область': 'RU-ZP',
+            'Херсонская область': 'RU-HR'
+        }
+
+        tabAccordeons.each(function () {
+            const regionName = $(this).find('.tab__accordeon-btn').text().trim();
+            const regionId = regions[regionName];
+            $(this).attr('id', regionId);
+        })
+    }
+
+    // map svg
+    $('.map-svg path').hover(function (e) {
+        const svgPath = $(this);
+        const id = svgPath.attr('id');
+        const accordeonRegion = $(`.tab__accordeon#${id}`);
+        if (accordeonRegion.length > 0) {
+            const region = accordeonRegion.find('.tab__accordeon-btn').text().trim();
+            const svgPathWidth = Math.ceil(svgPath[0].getBBox().width) + 4;
+            const svgPathOffset = svgPath.offset();
+
+            $('.map-svg-tooltip').css({
+                'display': 'flex',
+                'top': svgPathOffset.top,
+                'left': svgPathOffset.left + svgPathWidth
+            });
+            $('.map-svg-tooltip').find('.map-svg-tooltip__region').text(region);
+        }
+    }, function () {
+        $('.map-svg-tooltip__region').html('');
+        $('.map-svg-tooltip').hide();
+    });
+
+    const mapSvgSidebar = $('.map-svg-sidebar');
+
+    $('.map-svg path').click(function (e) {
+        const svgPath = $(this);
+        const id = svgPath.attr('id');
+        const accordeonRegion = $(`.tab__accordeon#${id}`);
+        if (accordeonRegion.length > 0) {
+            const mapSvgContainer = mapSvgSidebar.find('.map-svg-sidebar__container');
+            mapSvgContainer.html('');
+            const regionTitle = accordeonRegion.find('.tab__accordeon-btn').html();
+            const regionDsc = accordeonRegion.find('.tab__accordeon-content-dsc').html()
+            const userDsc = accordeonRegion.find('.tab__accordeon-dsc').html();
+            const userName = accordeonRegion.find('.tab__accordeon-name').not('.no-name').html();
+            const sideBarClass = 'map-svg-sidebar__';
+            const regionSocials = {
+                tel: accordeonRegion.find('.tab__accordeon-social.tel'),
+                email: accordeonRegion.find('.tab__accordeon-social.email'),
+                link: accordeonRegion.find('.tab__accordeon-social.link')
+            };
+
+            if ((userDsc === undefined || userDsc.trim() === "")
+                && (regionSocials.tel === undefined || regionSocials.tel.text().trim() === "")
+                && (regionSocials.email === undefined || regionSocials.email.text().trim() === "")
+                && (regionSocials.link === undefined || regionSocials.link.text().trim() === "")
+            ) {
+                console.log('no info');
+                return false;
+            }
+
+            if (regionTitle)
+                mapSvgContainer.append(`<div class="${sideBarClass}title">${regionTitle}</div>`);
+            if (regionDsc)
+                mapSvgContainer.append(`<div class="${sideBarClass}dsc">${regionDsc}</div>`);
+
+            mapSvgContainer.append(`<div class="${sideBarClass}info"></div>`);
+            const mapSvgContainerInfo = $(`.${sideBarClass}info`);
+            if (userName)
+                mapSvgContainerInfo.append(`<div class="${sideBarClass}info-name">${userName}</div>`);
+            if (userDsc)
+                mapSvgContainerInfo.append(`<div class="${sideBarClass}info-dsc">${userDsc}</div>`);
+
+            mapSvgContainerInfo.append(`<div class="${sideBarClass}socials"></div>`);
+
+            Object.entries(regionSocials).forEach(([key, value] = region) => {
+                const hrefValue = value.attr('href');
+                const textValue = value.text();
+                if (textValue === "")
+                    return;
+                $(`.${sideBarClass}socials`).append(`<a target="_blank" href="${hrefValue}" class="${sideBarClass}social ${key}">${textValue}</a>`)
+            })
+            mapSvgSidebar.fadeIn('fast');
+        }
+    });
+
+    $('.map-svg-sidebar__content-close, .map-svg-sidebar__overlay').click(function () {
+        $(this).closest('.map-svg-sidebar').fadeOut('fast');
+    });
+
+    $(document).keydown(function (e) {
+        if (e.keyCode == 27) {
+            $('.map-svg-sidebar').fadeOut('fast')
+        }
+    });
+
+    // default slider with thumbnail
+
+    const sliderSingleNewsEl = $('.single-news__slider');
+
+    sliderSingleNewsEl.each(function () {
+        // const buttonPrev = $(this).closest('section').find('.slider-button-prev1')[0];
+        // const buttonNext = $(this).closest('section').find('.slider-button-next1')[0];
+        const buttonPrev = $('.slider-button-prev1')[0];
+        const buttonNext = $('.slider-button-next1')[0];
+        const thumbnailsSingleNewsEl = $(this).siblings('.single-news__thumbnails');
+        const thumbnailsSingleNews = new Swiper(thumbnailsSingleNewsEl[0], {
+            slidesPerView: 'auto',
+            watchSlidesVisibility: true,
+            watchSlidesProgress: true,
+            navigation: false
+        });
+
+        const sliderSingleNews = new Swiper($(this)[0], {
+            slidesPerView: 1,
+            thumbs: {
+                swiper: thumbnailsSingleNews
+            },
+            navigation: {
+                prevEl: buttonPrev,
+                nextEl: buttonNext,
+            },
+            autoHeight: true
+        });
+
+        sliderSingleNews.on('slideChange', function (e) {
+            const slideIndex = this.realIndex;
+            thumbnailsSingleNews.slideTo(slideIndex);
+        });
+    })
+
+    // default accordeon
+    $('.accordeon-btn').on('click', function () {
+        $('.accordeon-content').slideUp();
+        if ($(this).parent().hasClass('active')) {
+            $('.accordeon').removeClass('active');
+        } else {
+            $('.accordeon').removeClass('active');
+            $(this).parent().addClass('active');
+            $(this).parent().find('.accordeon-content').slideDown();
+        }
+    });
+
+    // default accordeon
+    $(".accordeon-btn_sub").on("click", function (e) {
+      e.preventDefault();
+      // Закрываем все подконтенты в текущем аккордеоне
+      $(this).closest(".accordeon").find(".accordeon_sub-content").slideUp();
+
+      if ($(this).parent().hasClass("active")) {
+        $(this).parent().removeClass("active");
+      } else {
+        // Удаляем active у всех родительских элементов в текущем аккордеоне
+        $(".accordeon-content .accordeon_sub").removeClass("active");
+        $(this)
+          .closest(".accordeon")
+          .find(".accordeon-item")
+          .removeClass("active");
+        // Добавляем active текущему элементу
+        $(this).parent().addClass("active");
+        // Открываем соответствующий контент
+        $(this).next(".accordeon_sub-content").slideDown();
+      }
+    });
+    
+});

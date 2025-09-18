@@ -1,0 +1,11 @@
+use information;
+#insert Banner(ID, Title, Product_Description, thumb_url, Message) values(2, "Синий А4","Лист А4 цвета #0007da","https://cloud.mail.ru/public/WLYe/Xi3it1HMP","Лист А4 синий");
+#insert Banner(Message) values("Синий баннер 2 на 3 метра") where ID=1;
+#update Banner set Photo='vertban.png' where Id=4; 
+#update Student set FirstName="sdsdadsds" where Id=1;
+#delete from Banner where Id = 7; 
+#alter table Banner add Photo text;
+#select * from Student;	
+select * from Banner;
+#insert Adm value(1001816278);
+#select * from Adm;

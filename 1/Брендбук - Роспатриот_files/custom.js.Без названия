@@ -1,0 +1,137 @@
+$(document).ready(function () {
+  const mainSlide = new Swiper(".main_banner", {
+    slidesPerView: 1,
+    loop: true,
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    autoplay: {
+      delay: 5000,
+      disableOnInteraction: false,
+    },
+  });
+
+  const mainNews = new Swiper(".main_news_row", {
+    slidesPerView: 3,
+    spaceBetween: 20,
+    navigation: {
+      nextEl: ".main_news .slipe-slider-next",
+      prevEl: ".main_news .slipe-slider-prev",
+    },
+    breakpoints: {
+      320: {
+        slidesPerView: "auto",
+        freeMode: true,
+      },
+      992: {
+        slidesPerView: 3,
+      },
+    },
+  });
+
+  const smi= new Swiper(".smi_row", {
+    slidesPerView: 4,
+    spaceBetween: 20,
+    navigation: {
+      nextEl: ".smi .slipe-slider-next",
+      prevEl: ".smi .slipe-slider-prev",
+    },
+    breakpoints: {
+      320: {
+        slidesPerView: "auto",
+        freeMode: true,
+      },
+      1200: {
+        slidesPerView: 4,
+      },
+    },
+  });
+  const smi2 = new Swiper(".smi_row_2", {
+    slidesPerView: 4,
+    spaceBetween: 20,
+    navigation: {
+      nextEl: ".smi2 .slipe-slider-next",
+      prevEl: ".smi2 .slipe-slider-prev",
+    },
+    breakpoints: {
+      320: {
+        slidesPerView: "auto",
+        freeMode: true,
+      },
+      1200: {
+        slidesPerView: 4,
+      },
+    },
+  });
+
+  AOS.init({
+    offset: 120, // смещение (в пикселях) от исходного положения триггера
+    throttleDelay: 99, // задержка для throttle-события скролла
+    delay: 400,
+    duration: 600, // продолжительность анимации
+    once: true, // анимация только при первом появлении
+  });
+
+  window.addEventListener("scroll", function () {
+    AOS.refresh();
+  });
+
+
+});
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  if (!window.VanillaCalendarPro) {
+    console.error("Vanilla Calendar Pro не загружен!");
+    return;
+  }
+
+  const { Calendar } = window.VanillaCalendarPro;
+
+  // Функция для форматирования даты
+  const formatDate = (dateStr) => {
+    if (!dateStr) return "";
+    const date = new Date(dateStr);
+    const day = String(date.getDate()).padStart(2, "0");
+    const month = String(date.getMonth() + 1).padStart(2, "0");
+    const year = date.getFullYear();
+    return `${day}.${month}.${year}`;
+  };
+
+  // Инициализация календаря (если элемент есть в DOM)
+  const initCalendar = (selector) => {
+    const input = document.querySelector(selector);
+    if (!input) {
+      // console.warn(`Элемент ${selector} не найден!`);
+      return null;
+    }
+
+    const calendar = new Calendar(selector, {
+      inputMode: true,
+      positionToInput: "auto",
+      locale: "ru",
+      selectedTheme: "light",
+      onChangeToInput(self) {
+        self.context.inputElement.value = self.context.selectedDates[0]
+          ? formatDate(self.context.selectedDates[0])
+          : "";
+        self.hide();
+      },
+    });
+    calendar.init();
+    return calendar;
+  };
+
+  // Инициализируем календари
+  const calendarFrom = initCalendar("#calendar-from");
+  const calendarTo = initCalendar("#calendar-to");
+
+  // Клик по иконке календаря
+  document.querySelectorAll(".calendar-icon").forEach((icon, index) => {
+    icon.addEventListener("click", () => {
+      const calendar = index === 0 ? calendarFrom : calendarTo;
+      if (calendar) calendar.show();
+    });
+  });
+});
